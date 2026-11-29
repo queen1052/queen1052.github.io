@@ -4,6 +4,7 @@ import { resolve, join, basename } from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
+import { publicPostsForDate } from './post-visibility.mjs';
 
 /**
  * Vite plugin that:
@@ -120,10 +121,14 @@ export function postsPlugin(options = {}) {
         });
       }
 
-      // Sort by date descending (newest first)
-      parsedPosts.sort((a, b) => b.date.localeCompare(a.date));
+      // Archive older material in the repository; only posts within the
+      // publication window enter any generated public surface.
+      const visiblePosts = publicPostsForDate(parsedPosts);
 
-      posts = parsedPosts;
+      // Sort by date descending (newest first)
+      visiblePosts.sort((a, b) => b.date.localeCompare(a.date));
+
+      posts = visiblePosts;
 
       const outputPath = join(generatedDir, 'posts.json');
       writeFileSync(outputPath, JSON.stringify(posts, null, 2), 'utf-8');
