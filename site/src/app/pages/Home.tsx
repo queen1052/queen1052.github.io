@@ -112,7 +112,7 @@ export function Home() {
                   <div className="article-card-meta"><span>{post.category}</span><ArrowUpRight size={18} aria-hidden="true" /></div>
                   <h3>{post.title}</h3>
                   {post.excerpt && <p>{post.excerpt}</p>}
-                  <div className="article-card-date"><time dateTime={post.date}>{post.date}</time><span>{post.readTime}</span></div>
+                  <div className="article-card-date"><time dateTime={post.date}>{post.date}</time></div>
                 </article>
               </Link>
             ))}
