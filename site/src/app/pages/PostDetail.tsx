@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, ChevronDown, Clock, Hash, LibraryBig, Network } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Hash, LibraryBig, Network } from 'lucide-react';
 import { posts } from '../data/posts';
 import { tradeReportFor } from '../data/tradeReports';
 import { TradeComparison } from '../components/TradeComparison';
@@ -144,10 +144,6 @@ function Article({ post }: { post: BlogPost }) {
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
               <span className="font-medium text-zinc-200">{post.author}</span>
               <time dateTime={post.date}>{post.date}</time>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-4" aria-hidden="true" />
-                {post.readTime}
-              </span>
             </div>
           </header>
 
