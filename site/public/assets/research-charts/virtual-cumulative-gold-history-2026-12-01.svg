@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+<title id="title">선택된 Gold 가상 전략의 공통 기간 누적 손익</title>
+<desc id="desc">2026년 10월 12일 14시 11분부터 12월 1일 05시 00분 21초까지, 선택된 Codex1 Gold ID 2680과 Rust1 Gold ID 716401의 가상 청산 손익을 각 0원에서 누적한 비교. 단위는 백만원이며 원화 금액은 범례에 표시.</desc>
+<rect width="760" height="620" fill="#090f1d" rx="18"/>
+<text x="32" y="43" fill="#f8fafc" font-size="27" font-weight="700" font-family="Arial,sans-serif">선택 Gold 전략 · 공통 기간 누적손익</text>
+<text x="32" y="78" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">2026-10-12 14:11 → 2026-12-01 05:00:21 KST</text>
+<text x="32" y="108" fill="#94a3b8" font-size="17" font-family="Arial,sans-serif">단위: 백만원 (KRW) · 두 선 모두 0원에서 시작</text>
+<line x1="104" y1="426.0" x2="728" y2="426.0" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="433.0" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">-0</text>
+<line x1="104" y1="380.3" x2="728" y2="380.3" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="387.3" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">10</text>
+<line x1="104" y1="334.7" x2="728" y2="334.7" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="341.7" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">20</text>
+<line x1="104" y1="289.0" x2="728" y2="289.0" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="296.0" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">30</text>
+<line x1="104" y1="243.3" x2="728" y2="243.3" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="250.3" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">40</text>
+<line x1="104" y1="197.7" x2="728" y2="197.7" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="204.7" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">50</text>
+<line x1="104" y1="152.0" x2="728" y2="152.0" stroke="#334155" stroke-dasharray="4 5"/>
+<text x="92" y="159.0" text-anchor="end" fill="#cbd5e1" font-size="19" font-family="Arial,sans-serif">60</text>
+<line x1="104" y1="152" x2="104" y2="426" stroke="#64748b"/>
+<line x1="104" y1="426" x2="728" y2="426" stroke="#64748b"/>
+<line x1="104.0" y1="426" x2="104.0" y2="433" stroke="#94a3b8"/>
+<text x="104.0" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">10/12</text>
+<line x1="234.9" y1="426" x2="234.9" y2="433" stroke="#94a3b8"/>
+<text x="234.9" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">10/23</text>
+<line x1="373.2" y1="426" x2="373.2" y2="433" stroke="#94a3b8"/>
+<text x="373.2" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">11/03</text>
+<line x1="511.6" y1="426" x2="511.6" y2="433" stroke="#94a3b8"/>
+<text x="511.6" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">11/14</text>
+<line x1="649.9" y1="426" x2="649.9" y2="433" stroke="#94a3b8"/>
+<text x="649.9" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">11/25</text>
+<line x1="728.0" y1="426" x2="728.0" y2="433" stroke="#94a3b8"/>
+<text x="728.0" y="455" text-anchor="middle" fill="#cbd5e1" font-size="18" font-family="Arial,sans-serif">12/01</text>
+<polyline points="104.0,426.0 111.8,421.3 133.3,382.6 199.8,369.2 224.9,361.1 237.5,324.6 287.8,327.7 325.6,326.6 338.1,257.7 375.9,291.9 463.5,286.2 476.5,251.8 551.9,251.2 564.5,244.9 577.1,208.7 586.6,228.1 599.2,224.6 602.2,215.3 640.0,199.8 677.7,199.0 728.0,180.2" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="728.0" cy="180.2" r="5" fill="#38bdf8"/>
+<polyline points="104.0,426.0 104.2,421.5 108.8,431.2 114.4,426.9 116.7,412.7 122.8,404.4 124.3,402.1 131.2,397.3 143.2,404.5 143.5,399.2 145.6,392.1 149.5,379.4 152.4,377.7 153.5,387.6 154.3,393.7 195.6,389.8 204.6,390.6 205.1,383.5 210.0,392.7 212.4,390.1 218.8,397.0 220.8,391.2 222.8,398.2 224.4,386.3 228.8,380.7 230.5,389.4 233.0,386.0 240.7,371.1 243.9,377.7 246.7,374.4 247.2,366.4 284.7,362.1 292.8,356.2 296.6,349.2 305.3,347.6 307.2,338.5 325.4,347.1 325.6,345.2 329.9,341.6 330.6,338.4 331.4,334.5 368.4,331.2 375.6,327.8 380.9,321.9 383.5,325.8 384.9,315.2 388.4,313.9 391.5,303.0 403.8,294.0 406.7,303.4 410.9,292.0 418.1,276.7 425.8,280.0 456.8,288.0 457.6,278.0 473.1,268.5 481.5,259.0 505.8,251.4 544.5,245.9 548.8,251.1 551.0,243.7 551.9,241.6 560.6,250.3 561.2,242.2 562.3,234.0 564.5,228.4 567.1,221.1 580.8,209.1 594.5,192.7 630.8,211.0 643.0,204.8 645.6,199.6 677.4,203.8 719.9,209.3 723.9,224.4 728.0,224.4" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="728.0" cy="224.4" r="5" fill="#f59e0b"/>
+<line x1="42" y1="508" x2="70" y2="508" stroke="#38bdf8" stroke-width="4"/><text x="82" y="515" fill="#e2e8f0" font-size="18" font-family="Arial,sans-serif">Codex1 Gold · ID 2680 · +53,814,000원</text>
+<line x1="42" y1="544" x2="70" y2="544" stroke="#f59e0b" stroke-width="4"/><text x="82" y="551" fill="#e2e8f0" font-size="18" font-family="Arial,sans-serif">Rust1 Gold · ID 716401 · +44,152,500원</text>
+<text x="32" y="590" fill="#94a3b8" font-size="15" font-family="Arial,sans-serif">원본 CSV에 기록된 청산만 표시 · 열린 포지션의 미실현 손익 제외</text>
+</svg>
