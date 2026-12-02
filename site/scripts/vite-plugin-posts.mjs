@@ -103,6 +103,12 @@ export function postsPlugin(options = {}) {
           },
         });
 
+        if (hasDuplicatePostImage(data.image, contentHtml)) {
+          throw new Error(
+            `[vite-plugin-posts] Duplicate image path in front matter and body: ${file}`
+          );
+        }
+
         const marketBrief = baseSlug === 'market-brief' && data.marketBrief === true;
         const slug = marketBrief ? `market-brief-${fileDate}` : baseSlug;
         parsedPosts.push({
@@ -147,6 +153,21 @@ export function postsPlugin(options = {}) {
       generateSpaFallback(outDir, posts);
     },
   };
+}
+
+/**
+ * A post image belongs in either front matter or the article body, not both.
+ * The body is checked after Markdown parsing and sanitization so this matches
+ * the DOM that PostDetail renders.
+ *
+ * @param {unknown} frontMatterImage
+ * @param {string} contentHtml
+ * @returns {boolean}
+ */
+export function hasDuplicatePostImage(frontMatterImage, contentHtml) {
+  if (!frontMatterImage || typeof contentHtml !== 'string') return false;
+  const bodyImages = [...contentHtml.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)];
+  return bodyImages.some(([, src]) => src === String(frontMatterImage));
 }
 
 /**

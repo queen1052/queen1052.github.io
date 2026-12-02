@@ -6,7 +6,6 @@ category: "경제"
 tags: ["세계경제", "미국제조업", "고용", "금", "나스닥", "가상매매", "재작성"]
 author: "마켓노트"
 readTime: "10분"
-image: "/assets/research-charts/global-economy-rewrite-2026-12-02.png"
 ---
 
 # [재작성] 공장은 살아 있고 고용은 느리다: 금·나스닥을 다시 읽는 12월 2일 마켓노트

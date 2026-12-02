@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:visibility": "node --test scripts/post-visibility.test.mjs"
+    "test:visibility": "node --test scripts/post-visibility.test.mjs",
+    "test:posts": "node --test scripts/post-visibility.test.mjs scripts/vite-plugin-posts.test.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",
