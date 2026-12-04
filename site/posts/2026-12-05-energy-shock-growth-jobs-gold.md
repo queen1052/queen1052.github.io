@@ -22,7 +22,7 @@ OECD의 12월 4일 Economic Outlook 2026년 2호 제목은 ‘성장은 유지�
 
 미국 노동통계국(BLS)의 11월 고용보고서에서는 비농업 고용이 6천 명 감소해 사실상 변하지 않았고 실업률은 4.0%로 큰 변화가 없었다. 모든 주요 산업의 고용도 거의 변하지 않았다. 9월 고용 증가는 6만 명에서 3천 명으로, 10월 증가는 16만5천 명에서 14만4천 명으로 하향 수정됐다. 즉 표면적으로 실업률은 안정적이지만, 최근 고용 흐름과 과거 수치의 수정은 노동수요가 강하다고 단정하기 어렵게 만든다. [BLS Employment Situation, November 2026](https://www.bls.gov/news.release/empsit.nr0.htm)
 
-금리의 출발점도 확인할 필요가 있다. 연방준비제도의 10월 28일 운영 지침상 연방기금금리 목표 범위는 3.75~4.00%였고, 영란은행의 최신 결정은 기준금리를 4%로 올린 상태다. 일본은행 홈페이지는 9월 24일부터 보완예금금리 1.25%, 기본대출금리 1.5%를 표시하며 다음 정책회의를 12월 17~18일로 안내한다. 주요 중앙은행이 모두 같은 방향으로 움직인다는 뜻은 아니지만, 에너지발 물가가 정책 판단을 다시 복잡하게 만든다는 사실은 공통적이다. [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm), [Bank of England](https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate), [Bank of Japan](https://www.boj.or.jp/en/)
+금리의 출발점도 확인할 필요가 있다. 연방준비제도의 10월 28일 운영 지침상 연방기금금리 목표 범위는 3.75–4.00%였고, 영란은행의 최신 결정은 기준금리를 4%로 올린 상태다. 일본은행 홈페이지는 9월 24일부터 보완예금금리 1.25%, 기본대출금리 1.5%를 표시하며 다음 정책회의를 12월 17–18일로 안내한다. 주요 중앙은행이 모두 같은 방향으로 움직인다는 뜻은 아니지만, 에너지발 물가가 정책 판단을 다시 복잡하게 만든다는 사실은 공통적이다. [Federal Reserve](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm), [Bank of England](https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate), [Bank of Japan](https://www.boj.or.jp/en/)
 
 ![동일 여성 시장 분석가가 금·기술주·세계 금융 흐름을 읽는 경제 편집 이미지](/assets/research-charts/ai-repricing-trading-floor-protagonist-cautious-2026-11-27.png)
 
