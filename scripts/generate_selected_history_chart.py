@@ -1,6 +1,7 @@
 """Generate a cumulative realised-P&L chart from selected strategy close rows."""
 import csv
 import glob
+import argparse
 from collections import OrderedDict
 from datetime import datetime
 from decimal import Decimal
@@ -19,7 +20,7 @@ def parse_stamp(value):
         head = f"{base}.{fraction[:6]}"
     return datetime.fromisoformat(head + (f"+{offset}" if offset else ""))
 
-def closes(root, name):
+def closes(root, name, cutoff=CUTOFF):
     rows = {}
     for path in glob.glob(root + "\\*.csv"):
         with open(path, encoding="utf-8-sig", newline="") as stream:
@@ -27,14 +28,19 @@ def closes(root, name):
                 if row.get("strategy") != name or row.get("kind") != "청산":
                     continue
                 stamp = parse_stamp(row["time"])
-                if stamp > CUTOFF:
+                if stamp > cutoff:
                     continue
                 key = (row["time"], row.get("price"), row.get("profit_krw"), row.get("reason"))
                 rows[key] = (stamp, Decimal(row["profit_krw"]))
     return sorted(rows.values())
 
 def main():
-    series = OrderedDict((label, closes(root, name)) for label, (root, name, _) in STRATEGIES.items())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cutoff", default=CUTOFF.isoformat())
+    parser.add_argument("--output", default="selected-history-2026-12-05.svg")
+    args = parser.parse_args()
+    cutoff = datetime.fromisoformat(args.cutoff)
+    series = OrderedDict((label, closes(root, name, cutoff)) for label, (root, name, _) in STRATEGIES.items())
     all_events = [event for events in series.values() for event in events]
     if not all_events:
         raise SystemExit("no close events")
@@ -61,7 +67,7 @@ def main():
         value=high-(high-low)*Decimal(str(fraction)); yy=top+(bottom-top)*fraction
         grid.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{right}" y2="{yy:.1f}"/><text x="{left-12}" y="{yy+5:.1f}" text-anchor="end">{value:+,.0f}원</text>')
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d"><title id="t">선택 전략별 전체 가상 거래 누적손익</title><desc id="d">{start:%Y-%m-%d %H:%M}부터 {end:%Y-%m-%d %H:%M} KST까지 모든 확정 청산 손익을 시간순으로 누적한 그래프</desc><rect width="100%" height="100%" fill="#0b1220"/><rect x="36" y="36" width="1128" height="588" rx="20" fill="#111c2e" stroke="#263852"/><text x="78" y="88" fill="#f8fafc" font-family="Arial,sans-serif" font-size="27" font-weight="700">선택 전략별 전체 가상 거래 누적손익</text><text x="78" y="132" fill="#94a3b8" font-family="Arial,sans-serif" font-size="15">{start:%Y-%m-%d %H:%M} ~ {end:%Y-%m-%d %H:%M} KST · 일별 합계가 아니라 모든 확정 청산을 누적 · 원화</text><g stroke="#263852" stroke-width="1" fill="#94a3b8" font-family="Arial,sans-serif" font-size="12">{"".join(grid)}</g><line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#64748b" stroke-width="2"/>{"".join(paths)}<g fill="#cbd5e1" font-family="Arial,sans-serif" font-size="14">{"".join(legend)}</g><text x="78" y="610" fill="#94a3b8" font-family="Arial,sans-serif" font-size="12">원자료 CSV의 kind=청산 행만 사용 · 미청산·평가손익·US100Cash(선택 확인 없음)는 제외</text></svg>'''
-    out=Path(__file__).resolve().parent.parent/"site/public/assets/research-charts/selected-history-2026-12-05.svg"
+    out=Path(__file__).resolve().parent.parent/f"site/public/assets/research-charts/{args.output}"
     out.write_text(svg, encoding="utf-8")
     print("\n".join(checks)); print("common_start",start,"last_close",end,"output",out)
 

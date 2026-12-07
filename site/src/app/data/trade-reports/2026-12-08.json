@@ -1,0 +1,12 @@
+{
+  "basis": "same_fill_v1",
+  "currency": "KRW",
+  "days": ["2026-12-08"],
+  "coverage": {"mt5": "unavailable", "mt5_codex1": "partial", "mt5_rust1": "partial"},
+  "missingFx": 0,
+  "series": {
+    "BTCUSD": [null],
+    "GOLD": [null],
+    "US100Cash": [null]
+  }
+}
