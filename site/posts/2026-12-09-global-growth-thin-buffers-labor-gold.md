@@ -64,7 +64,7 @@ Codex1은 평균 이익이 평균 손실의 약 1.56배다. Rust1은 승률이 �
 
 아래 차트는 선택된 두 전략의 전체 청산을 시간순으로 누적한 원화 금액이다. 일별 합계를 누적손익으로 사용하지 않았고, 차트 끝값을 원자료 합계와 대조했다. 두 전략의 시작일이 다르므로 공통 기간 성과 비교가 아니라 각 전략의 전체 확인 이력을 함께 표시한 것이다.
 
-![전략별 전체 가상 거래 누적손익. 모든 확정 청산을 시간순으로 누적한 원화 SVG 차트](/assets/research-charts/selected-history-2026-12-09.svg)
+<div class="market-chart-scroll"><img src="/assets/research-charts/selected-history-2026-12-09.svg" alt="전략별 전체 가상 거래 누적손익. 모든 확정 청산을 시간순으로 누적한 원화 SVG 차트"></div>
 
 ## 한계와 결론
 
