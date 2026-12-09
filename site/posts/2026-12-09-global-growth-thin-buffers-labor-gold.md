@@ -23,7 +23,7 @@ OECD의 12월 4일 Economic Outlook 2026년 2호는 제목부터 ‘성장은 �
 
 미국 노동통계국(BLS)의 11월 고용보고서에서는 비농업 고용이 6천 명 감소했고 실업률은 4.0%였다. 평균 시간당 임금은 1년 전보다 3.0% 올랐지만, 9월과 10월 고용 증가분은 합쳐 7만8천 명 하향 수정됐다. 실업률 하나만 보면 붕괴는 아니지만, 신규 고용과 과거 수정치를 함께 보면 노동수요가 이전처럼 일방적으로 강하다고 단정하기 어렵다. [BLS Employment Situation—November 2026](https://www.bls.gov/news.release/empsit.nr0.htm)
 
-연준은 10월 회의에서 연방기금금리 목표 범위를 3.75~4.00%로 유지하면서 경제활동은 강하지만 물가는 여전히 높다고 밝혔다. 12월 8~9일 회의가 예정된 시점이므로 12월 9일에는 고용 둔화와 물가 상방 위험을 동시에 정책 함수에 넣어야 한다. [Federal Reserve FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm)
+연준은 10월 회의에서 연방기금금리 목표 범위를 3.75%에서 4.00% 사이로 유지하면서 경제활동은 강하지만 물가는 여전히 높다고 밝혔다. 12월 8일과 9일 회의가 예정된 시점이므로 12월 9일에는 고용 둔화와 물가 상방 위험을 동시에 정책 함수에 넣어야 한다. [Federal Reserve FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm)
 
 ![같은 여성 시장 분석가가 금·기술주·세계 금융 흐름을 읽는 편집 이미지](/assets/research-charts/ai-repricing-trading-floor-protagonist-cautious-2026-11-27.png)
 
