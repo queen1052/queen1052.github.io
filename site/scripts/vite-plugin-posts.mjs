@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 import { publicPostsForDate } from './post-visibility.mjs';
+import { addAutoAdsToOutput } from './auto-ads.mjs';
 
 /**
  * Vite plugin that:
@@ -152,6 +153,7 @@ export function postsPlugin(options = {}) {
       generateSitemap(posts, outDir, siteUrl);
       generateFeed(posts, outDir, siteUrl);
       generateSpaFallback(outDir, posts);
+      addAutoAdsToOutput(outDir);
     },
   };
 }
@@ -248,6 +250,9 @@ ${items}
 function generateSpaFallback(outDir, posts) {
   const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf-8');
   writeFileSync(join(outDir, '404.html'), indexHtml, 'utf-8');
+  const graphDir = join(outDir, 'graph');
+  mkdirSync(graphDir, { recursive: true });
+  writeFileSync(join(graphDir, 'index.html'), indexHtml, 'utf-8');
   for (const post of posts) {
     const postDir = join(outDir, 'post', post.slug);
     mkdirSync(postDir, { recursive: true });
