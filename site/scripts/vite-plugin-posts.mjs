@@ -179,6 +179,7 @@ export function hasDuplicatePostImage(frontMatterImage, contentHtml) {
 function generateSitemap(posts, outDir, siteUrl) {
   const urls = [
     `  <url><loc>${siteUrl}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+    `  <url><loc>${siteUrl}/afterwork-court/</loc></url>`,
     ...posts.map(
       (p) =>
         `  <url><loc>${siteUrl}/post/${p.slug}</loc><lastmod>${p.date}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`

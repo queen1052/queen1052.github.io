@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>누가 민지한테 일을 줬지? | 퇴근 재판소 01</title>
+  <meta name="description" content="회의는 끝났고 회의록은 세 장. 팀 채팅에 올릴 한 장을 골라보세요.">
+  <link rel="canonical" href="https://queen1052.github.io/afterwork-court/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="누가 민지한테 일을 줬지? | 퇴근 재판소 01">
+  <meta property="og:description" content="회의록 세 장 중 팀 채팅에 올릴 한 장을 골라보세요. 정답은 링크에 숨겨뒀습니다.">
+  <meta property="og:url" content="https://queen1052.github.io/afterwork-court/">
+  <meta property="og:image" content="https://queen1052.github.io/afterwork-court/share.png">
+  <meta property="og:image:alt" content="퇴근 재판소 첫 사건: 누가 민지한테 일을 줬지?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./court.css">
+  <script src="./court.js" defer></script>
+</head>
+<body>
+  <main class="docket">
+    <header class="mast">
+      <strong>퇴근 재판소</strong>
+      <a href="/">마켓노트 ↗</a>
+    </header>
+    <section class="case" aria-labelledby="case-title">
+      <p class="index"><span>사건 001</span> <span>회의록 한 줄</span></p>
+      <h1 id="case-title">누가 민지한테<br>일을 줬지?</h1>
+      <p>회의는 끝났고 단톡방엔 “회의록 좀 올려주세요”가 떴다.<br class="wide"> 지금 보내도 되는 회의록 한 장을 고르세요.</p>
+    </section>
+    <section class="record" aria-labelledby="record-title">
+      <div class="section-label"><span>01 / 원본</span><h2 id="record-title">회의 마지막 15초</h2></div>
+      <blockquote><p>“금요일까지 초안 보면 좋겠네요. 민지 씨, 지난달 자료 링크만 채팅에 붙여줄래요? 초안 담당은 다음 회의에서 정하죠.”</p></blockquote>
+      <audio controls preload="none" aria-label="가상 회의 낭독"><source src="./record.mp3" type="audio/mpeg"></audio>
+      <p class="muted">가상 회의 · 합성 음성 · 아래 세 답안은 퀴즈용으로 구성했습니다.</p>
+    </section>
+    <form id="ballot">
+      <fieldset>
+        <legend><span>02 / 선택</span> 어느 회의록을 보낼까요?</legend>
+        <label class="option">
+          <input type="radio" name="note" value="A" required>
+          <span class="letter" aria-hidden="true">A</span>
+          <span><b>초안 준비</b><br>민지가 금요일까지 초안을 준비합니다. 지난달 자료 링크는 채팅에 공유합니다.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="note" value="B">
+          <span class="letter" aria-hidden="true">B</span>
+          <span><b>초안 일정 논의</b><br>금요일까지 초안을 보자는 의견이 나왔습니다. 초안 담당은 다음 회의에서 정하고, 민지는 지난달 자료 링크만 채팅에 공유합니다.</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="note" value="C">
+          <span class="letter" aria-hidden="true">C</span>
+          <span><b>초안 검토 일정</b><br>초안 검토는 금요일로 확정했습니다. 초안 담당은 다음 회의에서 정합니다.</span>
+        </label>
+      </fieldset>
+      <button class="primary" type="submit" disabled>판결 보기 <span aria-hidden="true">↓</span></button>
+    </form>
+    <noscript><p>선택형 판결을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+    <section class="verdict" id="verdict" aria-labelledby="result" hidden>
+      <div class="section-label"><span>03 / 판결</span><h2 id="result" tabindex="-1"></h2></div>
+      <p id="reason"></p>
+      <dl class="review">
+        <div><dt>A · 담당 추가</dt><dd>민지에게 부탁한 건 링크 공유뿐. 초안 작성은 맡기지 않았다.</dd></div>
+        <div><dt>B · 원문 유지</dt><dd>금요일은 희망 일정. 초안 담당은 미정. 링크 공유만 민지 몫이다.</dd></div>
+        <div><dt>C · 일정 확정 + 부탁 누락</dt><dd>“좋겠네요”를 확정으로 바꿨고 민지에게 부탁한 링크 공유도 빠졌다.</dd></div>
+      </dl>
+      <p class="takeaway">회의록에 이름이 보이면, 그 사람에게 부탁한 <strong>동사</strong>부터 다시 보세요. 이번엔 ‘작성’이 아니라 ‘붙여주기’였습니다.</p>
+      <button class="secondary" id="retry" type="button">처음부터 다시</button>
+    </section>
+    <footer>
+      <div>
+        <strong>동료도 같은 판결을 내릴까?</strong>
+        <p class="muted">링크에는 내 선택도, 정답도 들어가지 않습니다.</p>
+      </div>
+      <button class="secondary" id="copy" type="button" disabled>정답 없이 링크 복사 ↗</button>
+      <p id="status" role="status"></p>
+      <input id="share-link" type="url" aria-label="공유할 주소" readonly hidden>
+    </footer>
+  </main>
+</body>
+</html>

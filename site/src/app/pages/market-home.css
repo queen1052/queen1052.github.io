@@ -96,8 +96,8 @@
 .hero-actions a { display: inline-flex; align-items: center; gap: .55rem; padding: .68rem .95rem; border-radius: .55rem; font-size: .85rem; font-weight: 700; }
 .hero-actions a:first-child { background: var(--market-accent); color: #18181b; }
 .hero-actions a:first-child:hover { background: #d8b4fe; }
-.hero-actions a:last-child { color: #e4e4e7; border: 1px solid #52525b; }
-.hero-actions a:last-child:hover { border-color: var(--market-accent); }
+.hero-actions a:not(:first-child) { color: #e4e4e7; border: 1px solid #52525b; }
+.hero-actions a:not(:first-child):hover { border-color: var(--market-accent); }
 
 .market-panel { min-width: 0; background: var(--market-panel); border: 1px solid var(--market-line); border-radius: 1rem; padding: clamp(1rem, 2.3vw, 1.6rem); }
 .market-panel h2 { margin-top: .35rem; font-size: clamp(1.24rem, 2vw, 1.65rem); font-weight: 750; letter-spacing: -.04em; word-break: keep-all; }
