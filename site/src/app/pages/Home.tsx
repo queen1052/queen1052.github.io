@@ -63,7 +63,7 @@ export function Home() {
             <p className="hero-description">비트코인, 나스닥 100, 금을 중심으로 세계 경제의 흐름을 살핍니다. 거래 결과와 판단 근거를 함께 기록합니다.</p>
             <div className="hero-actions">
               <a href="#articles">아티클 읽기 <ArrowRight size={18} aria-hidden="true" /></a>
-              <a href="/afterwork-court/">퇴근 재판소 · 첫 사건 <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a href="/afterwork-court/02/">퇴근 재판소 · 새 사건 <ArrowUpRight size={16} aria-hidden="true" /></a>
               <a href="#weekly">이번 주 일정 <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오전 7시, 답장할 메일은 한 통 | 퇴근 재판소 02</title>
+  <meta name="description" content="오전 7시, 받은편지함 맨 위의 세 통. 출근길에 지금 답장해야 할 한 통을 고르세요.">
+  <link rel="canonical" href="https://queen1052.github.io/afterwork-court/02/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="오전 7시, 답장할 메일은 한 통 | 퇴근 재판소 02">
+  <meta property="og:description" content="메일 세 통 중 오늘 할 일에 남길 한 통은? 정답 없이 동료에게 도전장을 보낼 수 있어요.">
+  <meta property="og:url" content="https://queen1052.github.io/afterwork-court/02/">
+  <meta property="og:image" content="https://queen1052.github.io/afterwork-court/02/share.png">
+  <meta property="og:image:alt" content="퇴근 재판소 2화: 오전 7시, 답장할 메일은 한 통">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../court.css">
+  <link rel="stylesheet" href="./mailbox.css">
+  <script src="./mailbox.js" defer></script>
+</head>
+<body>
+  <main class="docket">
+    <header class="mast">
+      <strong>퇴근 재판소</strong>
+      <a href="/">마켓노트 ↗</a>
+    </header>
+    <section class="case" aria-labelledby="case-title">
+      <p class="index"><span>사건 002</span> <span>출근길 받은편지함</span></p>
+      <h1 id="case-title">오전 7시,<br>답장할 메일은 한 통</h1>
+      <p>지하철에서 받은편지함을 열었다. 위에는 ‘긴급’, 밑에는 ‘오전 승인’.<br class="wide"> 사무실에 도착하기 전에 지금 답장해야 하는 건 어느 쪽일까요?</p>
+    </section>
+    <form id="ballot">
+      <fieldset>
+        <legend><span>01 / 받은편지함</span> 오늘 할 일에 남길 메일을 고르세요.</legend>
+        <label class="option mail">
+          <input type="radio" name="note" value="A" required>
+          <span class="letter" aria-hidden="true">A</span>
+          <span class="message">
+            <span class="mail-meta">운영팀 <time datetime="06:58">06:58</time></span>
+            <strong>[긴급] 이번 주 점검 회고 공유</strong>
+            <span class="mail-body">어제 점검 때 놓친 항목이 있어 먼저 공유합니다. 확인용이고 회신은 필요 없습니다.</span>
+          </span>
+        </label>
+        <label class="option mail">
+          <input type="radio" name="note" value="B">
+          <span class="letter" aria-hidden="true">B</span>
+          <span class="message">
+            <span class="mail-meta">기획팀 <time datetime="06:51">06:51</time></span>
+            <strong>RE: 오늘 오전 승인 부탁드립니다</strong>
+            <span class="mail-body">승인 완료했습니다. 추가 회신은 필요 없습니다.</span>
+            <span class="quoted">어제 18:12 원문: “내일 오전까지 확인 부탁드려요.”</span>
+          </span>
+        </label>
+        <label class="option mail">
+          <input type="radio" name="note" value="C">
+          <span class="letter" aria-hidden="true">C</span>
+          <span class="message">
+            <span class="mail-meta">배포팀 <time datetime="06:43">06:43</time></span>
+            <strong>09:30 배포 일정 확인</strong>
+            <span class="mail-body">이번 배포 담당자 이름만 답장해 주세요. 08:30까지 답이 없으면 09:30 배포는 보류합니다.</span>
+          </span>
+        </label>
+      </fieldset>
+      <p class="muted">퀴즈를 위해 만든 가상의 메일입니다.</p>
+      <button class="primary" type="submit" disabled>판결 보기 <span aria-hidden="true">↓</span></button>
+    </form>
+    <noscript><p>선택형 판결을 보려면 브라우저에서 자바스크립트를 켜주세요.</p></noscript>
+    <section class="verdict" id="verdict" aria-labelledby="result" hidden>
+      <div class="section-label"><span>02 / 판결</span><h2 id="result" tabindex="-1"></h2></div>
+      <p id="reason"></p>
+      <p class="action-note"><strong>오늘 할 일에 적을 한 줄</strong><br>08:30까지 배포팀에 담당자 이름 회신.</p>
+      <dl class="review">
+        <div><dt>A · 제목은 긴급, 본문은 참고</dt><dd>지금 읽을 만한 메일이지만 답장을 기다리는 사람은 없어요.</dd></div>
+        <div><dt>B · 어제는 요청, 오늘은 완료</dt><dd>제목은 그대로예요. 맨 위에 붙은 새 답장에서 이미 승인했다고 했어요.</dd></div>
+        <div><dt>C · 회신 마감과 배포 시각이 다름</dt><dd>09:30에 배포하려면 08:30까지 담당자 이름이 먼저 와야 합니다.</dd></div>
+      </dl>
+      <button class="secondary" id="retry" type="button">처음부터 다시</button>
+    </section>
+    <footer>
+      <div>
+        <strong>동료에게도 받은편지함을 넘겨볼까요?</strong>
+        <p class="muted">공유 문구에는 내 선택도, 정답도 들어가지 않습니다.</p>
+      </div>
+      <button class="secondary" id="copy" type="button" disabled>도전장 복사 ↗</button>
+      <p id="status" role="status"></p>
+      <textarea id="share-link" rows="3" aria-label="복사할 도전장" readonly hidden></textarea>
+      <a class="episode-link" href="../">← 1화 · 누가 민지한테 일을 줬지?</a>
+    </footer>
+  </main>
+</body>
+</html>
