@@ -23,7 +23,7 @@ marketBrief: true
 
 연준은 12월 8–9일 회의에서 정책금리를 25bp 올려 연방기금금리 목표 범위를 4.00–4.25%로 정했다. 성명은 경제활동이 강한 속도로 확장되고 국내 지출이 견조하며 생산성과 자본투자가 강하다고 평가했지만, 인플레이션은 여전히 높고 지정학적 불확실성도 크다고 밝혔다. 즉 11월 CPI의 월간 하락만으로 완화 국면을 선언할 수 없다. 중앙은행은 물가 2% 목표로의 복귀 속도와 고용·성장 하방 위험을 함께 보며, 시장은 그 판단을 장기금리와 주식의 할인율에 반영한다. [Federal Reserve FOMC statement, December 9, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)
 
-실물 성장의 출발점은 아직 탄탄하다. BEA의 3분기 GDP 속보치는 실질 GDP가 연율 3.4% 증가했다고 발표했다. 이는 소비와 투자 흐름이 당시까지 견조했음을 보여주지만, 12월의 유가·금리 충격과 4분기 금융조건을 그대로 대변하지는 않는다. 과거 수치와 전망을 현재 가격에 적용할 때는 발표 시점과 정보의 시차를 함께 표시해야 한다. [BEA GDP, Third Quarter 2026](https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026/)
+미국 경제분석국(BEA)이 11월 25일 발표한 두 번째 추계에서 3분기 실질 GDP는 연율 4.3% 성장했다. 속보치(3.4%)보다 0.9%포인트 높다. 투자와 소비 추정치가 상향된 영향이다. 다만 3분기 성장률은 12월 유가·금리 움직임이나 4분기 금융 여건을 보여주는 수치가 아니다. [BEA GDP, Third Quarter 2026 — Second Estimate](https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026)
 
 ### 해석: 완화적 물가와 긴축적 금융조건이 동시에 존재한다
 
@@ -67,9 +67,10 @@ Gold는 이자가 없으므로 실질금리와 달러가 오르면 부담을 받
 거래 기록은 이 거시 해석을 입증하지 않는다. 확인된 것은 GOLD 두 전략의 156건 가상 청산과 그 누적값뿐이며, 실제 주문·실체결 ID·브로커 포지션 종료를 전략별로 완전히 매핑한 공개 근거는 없다. 그러므로 실계좌 성과로 확장하지 않고, 다음 업데이트에서도 새로 완결된 청산과 검증 가능한 체결 근거가 생긴 경우에만 집계를 갱신한다.
 
 ### 작업 기록과 참고 자료
+- 정정(12월 12일): 3분기 실질 GDP는 초판의 속보치 대신, 이 글의 기준 시각 전에 발표된 두 번째 추계를 반영했다.
 
 - 기준 시각: 2026-12-12 05:00 KST. Naver Creator Advisor `making_money_nasdaq`는 검색 결과와 직접 URL 열기 모두 접근 불가였으며 트렌드 수치·키워드를 인용하지 않았다.
-- 차트 프롬프트 `C:\Users\atara\.orca\bots\blog\prompts\strategy-cumulative-pnl-chart.md`의 전체 청산·시간순 정렬·일별 손익 배제·끝값 대조 규칙을 적용했다.
+- 차트에는 확정 청산만 시간순으로 반영했다. 일별 합계는 제외하고 마지막 누적값을 원자료 합계와 대조했다.
 - 차트 검산: Codex1 74건 / +148,627,500원, Rust1 82건 / +29,248,500원. 차트 끝값과 원자료 합계가 일치한다.
 - 기존 동일 여성 주인공 이미지 `ai-repricing-trading-floor-protagonist-cautious-2026-11-27.png`를 재사용하며 새 이미지는 만들지 않았다.
 - GitHub Pages만 게시 대상으로 삼고 Naver/Tistory에는 접근·게시하지 않았다.
@@ -77,7 +78,7 @@ Gold는 이자가 없으므로 실질금리와 달러가 오르면 부담을 받
 - [BLS Consumer Price Index—November 2026](https://www.bls.gov/news.release/archives/cpi_12102026.htm)
 - [BLS Employment Situation—November 2026](https://www.bls.gov/news.release/empsit.nr0.htm)
 - [Federal Reserve FOMC statement—December 9, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)
-- [BEA GDP, Third Quarter 2026](https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026/)
+- [BEA GDP, Third Quarter 2026 — Second Estimate](https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026)
 - [Reuters via Kitco, Gold and oil—December 11, 2026](https://www.kitco.com/news/off-the-wire/2026-12-11/gold-rises-softer-oil-and-yields-set-weekly-loss-on-fed-rate-hike-bets)
 - [AP, US market close—December 11, 2026](https://apnews.com/article/33be69a04075b597a0b49321d8698ea1)
 - [Naver Creator Advisor making_money_nasdaq trends](https://creator-advisor.naver.com/naver_blog/making_money_nasdaq/trends) — 접근 불가로 수치 인용 제외
