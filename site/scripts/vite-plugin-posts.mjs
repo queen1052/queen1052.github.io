@@ -24,6 +24,8 @@ export function postsPlugin(options = {}) {
   let root;
   /** @type {Array<import('./src/app/data/types.js').BlogPost>} */
   let posts = [];
+  /** @type {Array<{from: string, to: string}>} */
+  let redirects = [];
 
   return {
     name: 'vite-plugin-posts',
@@ -52,6 +54,7 @@ export function postsPlugin(options = {}) {
 
       /** @type {Array<import('./src/app/data/types.js').BlogPost>} */
       const parsedPosts = [];
+      const parsedRedirects = [];
 
       for (const file of files) {
         const filePath = join(postsDir, file);
@@ -86,6 +89,13 @@ export function postsPlugin(options = {}) {
           continue;
         }
 
+        const marketBrief = baseSlug === 'market-brief' && data.marketBrief === true;
+        const slug = data.slug ? String(data.slug) : (marketBrief ? `market-brief-${fileDate}` : baseSlug);
+        if (data.redirectTo) {
+          parsedRedirects.push({ from: slug, to: String(data.redirectTo) });
+          continue;
+        }
+
         // Convert markdown to HTML
         marked.setOptions({ gfm: true });
         const rawHtml = /** @type {string} */ (marked.parse(content));
@@ -111,8 +121,6 @@ export function postsPlugin(options = {}) {
           );
         }
 
-        const marketBrief = baseSlug === 'market-brief' && data.marketBrief === true;
-        const slug = marketBrief ? `market-brief-${fileDate}` : baseSlug;
         parsedPosts.push({
           id: slug,
           slug,
@@ -137,6 +145,7 @@ export function postsPlugin(options = {}) {
       visiblePosts.sort((a, b) => b.date.localeCompare(a.date));
 
       posts = visiblePosts;
+      redirects = parsedRedirects;
 
       const outputPath = join(generatedDir, 'posts.json');
       writeFileSync(outputPath, JSON.stringify(posts, null, 2), 'utf-8');
@@ -152,7 +161,7 @@ export function postsPlugin(options = {}) {
 
       generateSitemap(posts, outDir, siteUrl);
       generateFeed(posts, outDir, siteUrl);
-      generateSpaFallback(outDir, posts, siteUrl);
+      generateSpaFallback(outDir, posts, siteUrl, redirects);
       addAutoAdsToOutput(outDir);
     },
   };
@@ -268,7 +277,7 @@ ${items}
  *
  * @param {string} outDir
  */
-function generateSpaFallback(outDir, posts, siteUrl) {
+function generateSpaFallback(outDir, posts, siteUrl, redirects = []) {
   const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf-8');
   writeFileSync(join(outDir, '404.html'), indexHtml, 'utf-8');
   const graphDir = join(outDir, 'graph');
@@ -278,6 +287,11 @@ function generateSpaFallback(outDir, posts, siteUrl) {
     const postDir = join(outDir, 'post', post.slug);
     mkdirSync(postDir, { recursive: true });
     writeFileSync(join(postDir, 'index.html'), buildPostRouteShell(indexHtml, post, outDir, siteUrl), 'utf-8');
+  }
+  for (const redirect of redirects) {
+    const route = join(outDir, 'post', redirect.from);
+    mkdirSync(route, { recursive: true });
+    writeFileSync(join(route, 'index.html'), buildRedirectRouteShell(redirect, siteUrl), 'utf-8');
   }
   console.log('[vite-plugin-posts] 404.html written');
 }
@@ -329,4 +343,24 @@ export function buildPostRouteShell(indexHtml, post, outDir, siteUrl) {
     .replace(/<title>[\s\S]*?<\/title>/i, meta.shift())
     .replace(/<meta\s+name=["']description["'][^>]*>/i, meta.shift())
     .replace(/<\/head>/i, `    ${meta.join('\n    ')}\n  </head>`);
+}
+
+/**
+ * Generate a static redirect for a retired permalink. GitHub Pages cannot
+ * emit an HTTP 301 from the repository, so pair a meta refresh with a
+ * canonical link and a small JS fallback.
+ *
+ * @param {{from: string, to: string}} redirect
+ * @param {string} siteUrl
+ * @returns {string}
+ */
+export function buildRedirectRouteShell(redirect, siteUrl) {
+  const target = new URL(redirect.to, `${siteUrl}/`).href;
+  const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  return `<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${escapeHtml(target)}"><link rel="canonical" href="${escapeHtml(target)}"><title>이동 중</title></head><body><p>정본 글로 이동합니다. <a href="${escapeHtml(target)}">계속하기</a></p><script>location.replace(${JSON.stringify(target)});</script></body></html>`;
 }

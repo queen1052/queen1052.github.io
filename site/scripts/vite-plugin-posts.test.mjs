@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyAutoAds } from './auto-ads.mjs';
-import { buildPostRouteShell, dedupePostsBySlug, hasDuplicatePostImage } from './vite-plugin-posts.mjs';
+import { buildPostRouteShell, buildRedirectRouteShell, dedupePostsBySlug, hasDuplicatePostImage } from './vite-plugin-posts.mjs';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -59,6 +59,16 @@ test('builds a post route shell with post metadata and only existing images', ()
   assert.match(html, /property="og:image" content="https:\/\/example\.com\/assets\.png"/);
   assert.match(html, /"headline":"Hello & world"/);
   assert.match(html, /"datePublished":"2026-12-18"/);
+});
+
+test('builds a canonical redirect shell for a retired permalink', () => {
+  const html = buildRedirectRouteShell(
+    { from: 'market-brief-2026-12-08', to: '/post/market-brief-2026-12-09' },
+    'https://example.com'
+  );
+  assert.match(html, /http-equiv="refresh" content="0;url=https:\/\/example\.com\/post\/market-brief-2026-12-09"/);
+  assert.match(html, /rel="canonical" href="https:\/\/example\.com\/post\/market-brief-2026-12-09"/);
+  assert.match(html, /location\.replace\("https:\/\/example\.com\/post\/market-brief-2026-12-09"\)/);
 });
 
 const adTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123" crossorigin="anonymous"></script>';
