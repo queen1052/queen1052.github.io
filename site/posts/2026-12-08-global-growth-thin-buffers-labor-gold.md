@@ -7,6 +7,7 @@ tags: ["세계경제", "성장", "물가", "고용", "금리", "에너지", "금
 author: "마켓노트"
 readTime: "16분"
 marketBrief: true
+redirectTo: "/post/global-growth-thin-buffers-labor-gold-2026-12-09"
 ---
 
 # 성장은 남았지만 완충재는 얇다: 고용·에너지·금리로 읽는 12월 8일 마켓노트
