@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyAutoAds } from './auto-ads.mjs';
-import { hasDuplicatePostImage } from './vite-plugin-posts.mjs';
+import { buildPostRouteShell, dedupePostsBySlug, hasDuplicatePostImage } from './vite-plugin-posts.mjs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 test('detects a front matter image repeated in the rendered article body', () => {
   assert.equal(
@@ -28,6 +31,34 @@ test('allows different representative and body images', () => {
     ),
     false
   );
+});
+
+test('deduplicates sitemap posts using the newest deterministic lastmod', () => {
+  const unique = dedupePostsBySlug([
+    { slug: 'same', date: '2026-12-01' },
+    { slug: 'other', date: '2026-12-02' },
+    { slug: 'same', date: '2026-12-03' },
+  ]);
+  assert.deepEqual(unique.map(({ slug, date }) => [slug, date]), [
+    ['same', '2026-12-03'],
+    ['other', '2026-12-02'],
+  ]);
+});
+
+test('builds a post route shell with post metadata and only existing images', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'post-shell-'));
+  writeFileSync(join(outDir, 'assets.png'), 'fixture');
+  const html = buildPostRouteShell(
+    '<html><head><title>Home</title><meta name="description" content="Home"></head><body></body></html>',
+    { slug: 'hello', title: 'Hello & world', excerpt: 'A description', date: '2026-12-18', author: 'Author', image: '/assets.png' },
+    outDir,
+    'https://example.com'
+  );
+  assert.match(html, /<title>Hello &amp; world<\/title>/);
+  assert.match(html, /rel="canonical" href="https:\/\/example\.com\/post\/hello"/);
+  assert.match(html, /property="og:image" content="https:\/\/example\.com\/assets\.png"/);
+  assert.match(html, /"headline":"Hello & world"/);
+  assert.match(html, /"datePublished":"2026-12-18"/);
 });
 
 const adTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123" crossorigin="anonymous"></script>';

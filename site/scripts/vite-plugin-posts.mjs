@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve, join, basename } from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
@@ -152,7 +152,7 @@ export function postsPlugin(options = {}) {
 
       generateSitemap(posts, outDir, siteUrl);
       generateFeed(posts, outDir, siteUrl);
-      generateSpaFallback(outDir, posts);
+      generateSpaFallback(outDir, posts, siteUrl);
       addAutoAdsToOutput(outDir);
     },
   };
@@ -179,11 +179,12 @@ export function hasDuplicatePostImage(frontMatterImage, contentHtml) {
  * @param {string} siteUrl
  */
 function generateSitemap(posts, outDir, siteUrl) {
+  const uniquePosts = dedupePostsBySlug(posts);
   const urls = [
     `  <url><loc>${siteUrl}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
     `  <url><loc>${siteUrl}/afterwork-court/</loc></url>`,
     `  <url><loc>${siteUrl}/afterwork-court/02/</loc></url>`,
-    ...posts.map(
+    ...uniquePosts.map(
       (p) =>
         `  <url><loc>${siteUrl}/post/${p.slug}</loc><lastmod>${p.date}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
     ),
@@ -196,6 +197,25 @@ ${urls}
 
   writeFileSync(join(outDir, 'sitemap.xml'), xml, 'utf-8');
   console.log(`[vite-plugin-posts] sitemap.xml written`);
+}
+
+/**
+ * Keep one deterministic sitemap entry per public permalink. If duplicate
+ * source files produce the same slug, the newest post date is representative.
+ * The existing order is retained for equal dates, so the result is stable.
+ *
+ * @param {Array} posts
+ * @returns {Array}
+ */
+export function dedupePostsBySlug(posts) {
+  const unique = new Map();
+  for (const post of posts) {
+    const current = unique.get(post.slug);
+    if (!current || String(post.date).localeCompare(String(current.date)) > 0) {
+      unique.set(post.slug, post);
+    }
+  }
+  return [...unique.values()];
 }
 
 /**
@@ -248,16 +268,65 @@ ${items}
  *
  * @param {string} outDir
  */
-function generateSpaFallback(outDir, posts) {
+function generateSpaFallback(outDir, posts, siteUrl) {
   const indexHtml = readFileSync(join(outDir, 'index.html'), 'utf-8');
   writeFileSync(join(outDir, '404.html'), indexHtml, 'utf-8');
   const graphDir = join(outDir, 'graph');
   mkdirSync(graphDir, { recursive: true });
   writeFileSync(join(graphDir, 'index.html'), indexHtml, 'utf-8');
-  for (const post of posts) {
+  for (const post of dedupePostsBySlug(posts)) {
     const postDir = join(outDir, 'post', post.slug);
     mkdirSync(postDir, { recursive: true });
-    writeFileSync(join(postDir, 'index.html'), indexHtml, 'utf-8');
+    writeFileSync(join(postDir, 'index.html'), buildPostRouteShell(indexHtml, post, outDir, siteUrl), 'utf-8');
   }
   console.log('[vite-plugin-posts] 404.html written');
+}
+
+/**
+ * Add crawlable, post-specific metadata while retaining the SPA entry script.
+ * Images are advertised only when their local public asset exists in dist.
+ *
+ * @param {string} indexHtml
+ * @param {object} post
+ * @param {string} outDir
+ * @param {string} siteUrl
+ * @returns {string}
+ */
+export function buildPostRouteShell(indexHtml, post, outDir, siteUrl) {
+  const description = post.excerpt || post.title;
+  const canonical = `${siteUrl}/post/${post.slug}`;
+  const escapeHtml = (value) => String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  const meta = [
+    `<title>${escapeHtml(post.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    `<meta property="og:title" content="${escapeHtml(post.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    '<meta property="og:type" content="article" />',
+  ];
+  const imagePath = post.image ? String(post.image).replace(/^\/+/, '') : '';
+  if (imagePath && existsSync(join(outDir, imagePath))) {
+    meta.push(`<meta property="og:image" content="${escapeHtml(new URL(post.image, `${siteUrl}/`).href)}" />`);
+  }
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description,
+    datePublished: post.date,
+    author: { '@type': 'Person', name: post.author },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  }).replace(/</g, '\\u003c');
+  meta.push(`<script type="application/ld+json">${jsonLd}</script>`);
+
+  return indexHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, meta.shift())
+    .replace(/<meta\s+name=["']description["'][^>]*>/i, meta.shift())
+    .replace(/<\/head>/i, `    ${meta.join('\n    ')}\n  </head>`);
 }
